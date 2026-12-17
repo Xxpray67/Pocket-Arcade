@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Pocket Arcade</title>
+<meta name="description" content="Pocket Arcade — неоновый сборник мини-игр: Змейка и Flappy Bird.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐍%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="home"><h1>Pocket Arcade</h1><p class="sub" id="hi"></p>
+  <div id="acct"></div>
+  <div class="h2">Избранное</div><div class="grid" id="favs"></div>
+  <div class="empty" id="favEmpty">Нажмите ★ на игре, чтобы добавить её сюда.</div>
+  <button class="glass wide flat" id="toGames">Все игры</button></section>
+<section id="games" style="display:none"><h1>Игры</h1><p class="sub">Нажмите ★, чтобы добавить в избранное.</p><div class="grid" id="all"></div></section>
+<section id="settings" style="display:none"><h1>Настройки</h1>
+  <div class="glass srow flat"><h3>Тема</h3><div class="seg" id="seg"><button data-th="auto">Авто</button><button data-th="light">Светлая</button><button data-th="dark">Тёмная</button></div></div>
+  <div class="glass srow flat"><h3>Цвет</h3><div class="pal" id="pal"></div></div>
+  <div class="glass srow flat flex"><h3 style="margin:0">Свет и блики</h3><button class="switch" id="fx" aria-pressed="true" aria-label="Свет и блики"></button></div>
+    <div class="glass srow flat"><h3>Рекорды</h3><button class="glass pill" id="reset">Сбросить рекорды</button></div>
+</section>
+<section id="view">
+  <div class="nav"><button class="glass pill" id="back">‹ Игры</button><span class="ttl" id="title"></span></div>
+  <div class="stats"><div class="glass stat flat"><small>Счёт</small><div id="score">0</div></div><div class="glass stat flat"><small>Рекорд</small><div id="best">0</div></div></div>
+  <div class="glass frame flat"><canvas id="c" width="400" height="400"></canvas>
+    <div class="ov" id="ov"><h2>Игра окончена</h2><p id="res"></p><button class="glass pill" id="again">Играть снова</button></div></div>
+  <div class="pad">
+    <button class="glass key" data-k="ArrowUp" aria-label="Вверх">↑</button>
+    <button class="glass key" data-k="ArrowLeft" aria-label="Влево">←</button>
+    <button class="glass key" data-k="ArrowDown" aria-label="Вниз">↓</button>
+    <button class="glass key" data-k="ArrowRight" aria-label="Вправо">→</button>
+  </div>
+  <p class="hint">Свайп по полю, кнопки или стрелки и WASD на клавиатуре</p>
+</section>
+</main>
+<nav class="dock" id="dock"><div class="bar" id="bar"><span class="ind"></span>
+<button data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
+<button data-t="games"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Игры</button>
+<button data-t="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Настройки</button>
+</div></nav>
+<div class="sheet" id="sheet"><div class="glass flat sheetc"><h3 style="margin:0">Вход или регистрация</h3>
+<div class="nick"><input id="uname" placeholder="Ваш ник" maxlength="24" autocomplete="off" enterkeyhint="done"><button class="glass pill" id="uok">Подтвердить</button></div>
+<p class="hint" style="margin:0">или войдите через</p>
+<button class="glass pill prov" data-p="Google"><i style="background:#fff;color:#4285f4">G</i>Войти через Google</button>
+<button class="glass pill prov" data-p="Яндекс ID"><i style="background:#fc3f1d;color:#fff">Я</i>Войти через Яндекс ID</button>
+<button class="glass pill prov" data-p="VK ID"><i style="background:#0077ff;color:#fff">VK</i>Войти через VK ID</button>
+<button class="glass pill prov" data-p="Apple ID"><i style="background:#000;color:#fff">A</i>Войти через Apple ID</button>
+<p class="hint" style="text-align:left;margin:0">Демо-режим: аккаунт хранится только на этом устройстве. Настоящий вход подключим отдельно: для него нужны ключи приложений Google, Яндекса, VK и Apple.</p>
+<button id="ucancel" style="background:none;border:0;color:var(--muted)">Отмена</button></div></div>
+<script src="snake.js"></script>
+<script src="flappy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
